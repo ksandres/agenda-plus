@@ -1,0 +1,37 @@
+
+
+
+<div class="p-6 max-w-4xl mx-auto dark:bg-gray-800">
+  <h1 class="text-2xl font-bold mb-4">Usuarios registrados</h1>
+  <div class="flex justify-end p-4">
+  <button 
+    (click)="logout()"
+    class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700"
+  >
+    Logout
+  </button>
+</div>
+  <!-- Lista de usuarios -->
+  <ng-container *ngIf="usuarios$ | async as usuarios; else cargando">
+    <div *ngIf="usuarios.length > 0; else noUsuarios">
+      <div *ngFor="let u of usuarios" class="p-4 mb-2 bg-white rounded-xl shadow-sm border">
+        <p class="font-semibold">{{ u.nombre }}</p>
+        <p class="text-sm text-gray-600">{{ u.email }}</p>
+        <!--<button class="mt-2 text-blue-600 hover:underline" (click)="editarUsuario">Editar</button>-->
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- Template de carga -->
+  <ng-template #cargando>
+    <p class="text-gray-500">Cargando usuarios...</p>
+  </ng-template>
+
+ <!-- Template de error -->
+  <div *ngIf="error" class="text-red-600 mb-4">{{ error }}</div>
+
+  <!-- Template si no hay usuarios -->
+  <ng-template #noUsuarios>
+    <p class="text-red-600">No hay usuarios registrados.</p>
+  </ng-template>
+</div>
